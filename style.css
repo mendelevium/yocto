@@ -1,0 +1,452 @@
+:root {
+  --bg-color: #ffffff;
+  --text-color: #444444;
+  --header-bg: #f1f1f1;
+  --header-text: #333333;
+  --accent-color: #00A36C;
+  --blockquote-bg: #f1f1f1;
+  --code-bg: #f5f5f5;
+  --border-color: #dddddd;
+  --muted-color: #999999;
+  --logo-color: #000000;
+  --logo-outline: #000000;
+  --button-bg: #e7e7e7;
+  --code-font: 'Fira Code', 'Roboto Mono', 'Source Code Pro', Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  --code-block-shadow: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --header-bg: #1f1f1f;
+  --header-text: #e0e0e0;
+  --accent-color: #00C389;
+  --blockquote-bg: #2a2a2a;
+  --code-bg: #2d2d2d;
+  --border-color: #444444;
+  --muted-color: #aaaaaa;
+  --logo-color: #ffffff;
+  --logo-outline: #ffffff;
+  --button-bg: #333333;
+  --code-block-shadow: rgba(0, 0, 0, 0.2);
+}
+
+body {
+  margin: 0px;
+  font-family: Helvetica;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a:link {
+  text-decoration: none;
+  color: var(--header-text);
+}
+
+#content a:visited {
+  color: var(--muted-color);
+}
+
+a:hover {
+  color: var(--accent-color);
+}
+
+#header {
+  overflow: hidden;
+  background-color: var(--header-bg);
+  padding: 10px 10px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.3s ease;
+}
+
+.header-menu {
+  color: var(--header-text);
+  text-align: center;
+  padding: 8px;
+  text-decoration: none;
+  font-size: 20px;
+  line-height: 25px;
+  transition: color 0.3s ease;
+}
+
+.header-menu a:visited {
+  color: var(--header-text);
+}
+
+.btn {
+  background-color: var(--button-bg);
+  border: none;
+  color: var(--text-color);
+  padding: 10px 16px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 14px;
+  margin: 4px 2px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.btn.active {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+blockquote {
+  background-color: var(--blockquote-bg);
+  border-style: solid;
+  border-color: var(--bg-color);
+  border-radius: 8px;
+  padding: 8px 32px;
+  margin: 16px 32px;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+code {
+  background-color: var(--code-bg);
+  border-style: solid;
+  border-color: var(--bg-color);
+  border-radius: 4px;
+  padding: 8px;
+  margin: 8px;
+  display: block;
+  transition: background-color 0.3s ease;
+}
+
+table {
+  margin: 20px auto;
+  border: 1px solid var(--border-color);
+}
+
+table th {
+  padding: 10px;
+  background: var(--blockquote-bg);
+}
+
+table td {
+  padding: 8px;
+}
+
+table tr {
+  text-align: center;
+}
+
+img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+}
+
+#footer {
+  text-align: center;
+  margin: 16px;
+}
+
+img.rounded {
+  object-fit: cover;
+  border-radius: 50%;
+  height: 150px;
+  width: 150px;
+  padding: 20px 0px;
+}
+
+.bio {
+  font-size: small;
+  margin-left: 20px;
+  margin-right: 20px;
+  padding-bottom: 20px;
+}
+
+.author {
+  text-align: center;
+  margin: 16px;
+}
+
+/* Style all font awesome icons */
+.fa {
+  padding: 5px;
+  font-size: 20px;
+  width: 15px;
+  text-align: center;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.logo {
+  font-size: 30px;
+  width: 30px;
+  color: var(--logo-color);
+  outline: 3px solid var(--logo-outline);
+  margin: 0px 16px;
+  transition: color 0.3s ease, outline 0.3s ease;
+}
+
+.logo:hover {
+  background: var(--accent-color);
+  color: white;
+  outline: 3px solid white;
+}
+
+.fa-facebook, .fa-twitter, .fa-instagram, .fa-linkedin, .fa-github {
+  color: var(--logo-color);
+}
+
+.fa-facebook:hover {
+  color: #3B5998;
+}
+
+.fa-twitter:hover {
+  color: #55ACEE;
+}
+
+.fa-instagram:hover {
+  color: #E1306C;
+}
+
+.fa-linkedin:hover {
+  color: #0077B5;
+}
+
+.fa-github:hover {
+  color: #171515;
+}
+
+#wrapper {
+  display: grid;
+  grid-gap: 0px;
+  grid-template-areas: 
+    "left-menu"
+    "content"
+    "right-menu";
+}
+
+/* @media print and (min-resolution: 300dpi) { … } */
+@media (min-width: 1200px) {
+  #wrapper {
+    grid-template-columns: 1fr 700px 1fr;
+    grid-template-areas: 
+      "left-menu content right-menu";
+  }
+}
+
+#left-menu {
+  grid-area: left-menu;
+  grid-gap: 0px;
+  text-align: right;
+}
+
+#content {
+  grid-area: content;
+  grid-gap: 0px;
+  padding: 20px;
+  max-width: 700px;
+  align-self: center;
+  margin: auto;
+}
+
+#right-menu {
+  grid-area: right-menu;
+  grid-gap: 0px;
+  text-align: center;
+}
+
+/* Post list styling */
+.post-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.post-list li {
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.post-list li:last-child {
+  border-bottom: none;
+}
+
+.post-date {
+  display: block;
+  color: var(--muted-color);
+  font-size: 0.9em;
+  margin-bottom: 5px;
+}
+
+.post-list a {
+  font-size: 1.1em;
+  font-weight: 500;
+}
+
+/* Dark mode toggle switch */
+.theme-toggle {
+  position: absolute;
+  right: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 24px;
+  margin-left: 10px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: var(--accent-color);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--accent-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(16px);
+}
+
+.slider.round {
+  border-radius: 24px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* Code syntax highlighting enhancements */
+pre[class*="language-"] {
+  margin: 1em 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px var(--code-block-shadow);
+  overflow: auto;
+  max-height: 500px;
+}
+
+code[class*="language-"], 
+pre[class*="language-"] {
+  font-family: var(--code-font);
+  font-size: 0.95em;
+  line-height: 1.6;
+  tab-size: 4;
+  -moz-tab-size: 4;
+  letter-spacing: 0.025em;
+}
+
+/* Line numbers styling */
+.line-numbers .line-numbers-rows {
+  border-right: 2px solid rgba(155, 155, 155, 0.3);
+  padding: 0 0.8em 0 0;
+}
+
+.line-numbers-rows > span:before {
+  color: rgba(155, 155, 155, 0.6);
+  font-size: 0.85em;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  white-space: normal;
+  font-size: 0.9em;
+  background-color: var(--code-bg);
+}
+
+/* Toolbar styling */
+div.code-toolbar > .toolbar {
+  opacity: 0;
+  top: 0.3em;
+  right: 0.3em;
+  transition: opacity 0.3s ease-in-out;
+}
+
+div.code-toolbar:hover > .toolbar {
+  opacity: 1;
+}
+
+div.code-toolbar > .toolbar > .toolbar-item > button {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8em;
+  padding: 0.3em 0.8em;
+  transition: background-color 0.3s ease;
+}
+
+div.code-toolbar > .toolbar > .toolbar-item > button:hover {
+  background: var(--header-text);
+}
+
+/* Language tag styling */
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+/* Highlight specific syntax elements with glow */
+.token.important {
+  text-shadow: 0 0 2px rgba(0, 163, 108, 0.5);
+}
+
+/* Add language badge */
+pre[class*="language-"]::before {
+  content: attr(data-language);
+  position: absolute;
+  top: 0.5em;
+  right: 1em;
+  font-size: 0.75em;
+  color: var(--muted-color);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}

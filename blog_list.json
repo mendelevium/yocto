@@ -1,0 +1,34 @@
+{
+  "posts": [
+    {
+      "file": "2022-08-22_introducing yocto.md",
+      "title": "Introducing Yocto",
+      "date": "2022-08-22"
+    },
+    {
+      "file": "2022-08-23_getting_started.md",
+      "title": "Getting Started",
+      "date": "2022-08-23"
+    },
+    {
+      "file": "2022-08-24_markdown_tutorial.md",
+      "title": "Markdown Tutorial",
+      "date": "2022-08-24"
+    },
+    {
+      "file": "2022-08-25_publishing_an_article.md",
+      "title": "Publishing an Article",
+      "date": "2022-08-25"
+    },
+    {
+      "file": "2022-11-03_personalizing_yocto.md",
+      "title": "Personalizing Yocto",
+      "date": "2022-08-26"
+    },
+    {
+      "file": "2022-10-15_publishing_on_github_pages.md",
+      "title": "Publishing on GitHub Pages",
+      "date": "2022-10-15"
+    }
+  ]
+}
